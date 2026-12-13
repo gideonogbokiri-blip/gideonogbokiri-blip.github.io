@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gideon Ogbokiri — Full-Stack Developer</title>
+  <meta name="description" content="Gideon Ogbokiri is a full-stack developer in Warri, Nigeria, building energy and payment systems at Zarox Energy. Former teacher. Open to full-stack roles.">
+  <meta name="theme-color" content="#F4F1EA">
+  <meta property="og:title" content="Gideon Ogbokiri — Full-Stack Developer">
+  <meta property="og:description" content="I build reliable digital products — from the interface to the API.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316161A'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-family='sans-serif' font-size='34' font-weight='700' fill='%23F4F1EA'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F1EA;
+      --ink: #16161A;
+      --muted: #4A4A52;
+      --card: #E7DFD0;
+      --accent: #C2410C;
+      --on-accent: #FFFFFF;
+      --line: rgba(22, 22, 26, 0.18);
+      --radius-lg: 32px;
+      --radius-md: 24px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { opacity: .72; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+    h1, h2, h3, .brand { font-family: "Space Grotesk", Inter, sans-serif; }
+    .skip {
+      position: absolute; left: -9999px; top: 12px; z-index: 100;
+      background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: var(--radius-pill);
+    }
+    .skip:focus { left: 16px; }
+
+    .wrap { width: 100%; background: var(--bg); }
+    .inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+    /* Header */
+    .site-header {
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+      justify-content: space-between; padding: 28px 0;
+    }
+    .brand { font-weight: 700; font-size: 22px; letter-spacing: -.01em; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 16px; }
+    nav a { min-height: 44px; display: inline-flex; align-items: center; }
+    .nav-cta {
+      min-height: 44px; display: inline-flex; align-items: center;
+      background: var(--ink); color: var(--bg); padding: 0 22px; border-radius: var(--radius-pill);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 52px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 30px; border-radius: var(--radius-pill); font-weight: 500;
+      transition: transform .2s ease, opacity .2s ease, background-color .2s ease;
+    }
+    .btn:hover { opacity: 1; transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-outline { border: 1.5px solid var(--ink); }
+
+    /* Hero */
+    .hero { padding: 96px 0 88px; }
+    .eyebrow {
+      margin: 0 0 20px; color: var(--accent); font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase; font-size: 14px;
+    }
+    .hero h1 {
+      margin: 0; font-weight: 700; font-size: clamp(40px, 7vw, 88px);
+      line-height: 1.02; letter-spacing: -.03em; max-width: 900px;
+    }
+    .hero .lede { margin: 28px 0 0; max-width: 620px; color: var(--muted); font-size: 19px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+
+    /* Section headings */
+    .section-head {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline;
+      justify-content: space-between; margin-bottom: 32px;
+    }
+    .section-head h2 { margin: 0; font-size: clamp(32px, 5vw, 40px); letter-spacing: -.02em; }
+    .section-head a { color: var(--muted); }
+    .work { padding: 24px 0 96px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+
+    /* Project cards */
+    .card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 340px; padding: 32px; border-radius: var(--radius-md);
+      background: var(--card); transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(22, 22, 26, .12); }
+    .card.dark { background: var(--ink); color: var(--bg); }
+    .card.accent { background: var(--accent); color: var(--on-accent); }
+    .card .num { font-size: 72px; font-weight: 700; line-height: 1; }
+    .card .meta {
+      display: block; font-size: 14px; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px;
+    }
+    .card.dark .meta { color: #C9C5BA; }
+    .card.accent .meta { color: #FFFFFF; }
+    .card h3 { font-size: 28px; font-weight: 700; margin: 0 0 8px; line-height: 1.15; }
+    .card p { margin: 0; color: var(--muted); }
+    .card.dark p { color: #C9C5BA; }
+    .card.accent p { color: #FFFFFF; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; font-size: 15px; font-weight: 500; }
+    .card-links a { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+
+    /* About + skills */
+    .about { padding: 24px 0 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; }
+    .about h2, .experience h2 { margin: 0 0 20px; font-size: clamp(32px, 5vw, 40px); letter-spacing: -.02em; }
+    .about p { margin: 0 0 16px; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { padding: 8px 18px; border: 1.5px solid var(--ink); border-radius: var(--radius-pill); font-size: 15px; }
+    .status {
+      display: inline-flex; align-items: center; gap: 9px; margin-top: 22px;
+      padding: 10px 18px; border-radius: var(--radius-pill);
+      background: var(--card); font-size: 15px; font-weight: 500;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #2F855A; box-shadow: 0 0 0 4px rgba(47, 133, 90, .15); }
+
+    /* Experience */
+    .experience { padding: 0 0 96px; }
+    .timeline { border-top: 1px solid var(--line); }
+    .role {
+      display: grid; grid-template-columns: 190px 1fr; gap: 24px;
+      padding: 28px 0; border-bottom: 1px solid var(--line);
+    }
+    .role .when { color: var(--muted); font-size: 15px; padding-top: 3px; }
+    .role h3 { margin: 0; font-size: 22px; }
+    .role .org { color: var(--accent); font-weight: 500; font-size: 15px; margin-top: 2px; }
+    .role p { margin: 10px 0 0; color: var(--muted); max-width: 680px; }
+
+    /* Contact */
+    .contact {
+      margin-bottom: 48px; padding: 72px 48px; border-radius: var(--radius-lg);
+      background: var(--ink); color: var(--bg);
+    }
+    .contact h2 {
+      margin: 0; font-size: clamp(32px, 5vw, 56px); line-height: 1.05;
+      letter-spacing: -.02em; max-width: 700px;
+    }
+    .contact .lede { margin: 20px 0 0; color: #C9C5BA; max-width: 560px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 36px; }
+    .btn-light { background: var(--bg); color: var(--ink); }
+    .btn-line { border: 1.5px solid var(--bg); }
+
+    footer { padding: 0 0 40px; color: var(--muted); font-size: 15px; }
+    footer .sep { margin: 0 8px; opacity: .5; }
+
+    @media (max-width: 720px) {
+      .inner { padding: 0 20px; }
+      .hero { padding: 64px 0 72px; }
+      .contact { padding: 48px 24px; }
+      .role { grid-template-columns: 1fr; gap: 6px; }
+      .card { min-height: 300px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <div class="wrap">
+    <div class="inner">
+
+      <header class="site-header">
+        <a class="brand" href="#top">Gideon Ogbokiri<span>.</span></a>
+        <nav aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a class="nav-cta" href="#contact">Hire me</a>
+        </nav>
+      </header>
+
+      <main>
+        <section id="top" class="hero">
+          <p class="eyebrow">Full-Stack Developer · Warri, Nigeria</p>
+          <h1>I build reliable digital products — from the interface to the API.</h1>
+          <p class="lede">I'm a full-stack developer at Zarox Energy, working on smart-metering and electricity-payment systems that people rely on every day. Former teacher, still a teacher at heart — I break problems down, explain things clearly, and care about the person on the other side of the screen.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">See my work</a>
+            <a class="btn btn-outline" href="#contact">Get in touch</a>
+          </div>
+        </section>
+
+        <section id="work" class="work" aria-labelledby="work-title">
+          <div class="section-head">
+            <h2 id="work-title">Selected work</h2>
+            <a href="https://github.com/gideonogbokiri-blip" target="_blank" rel="noopener noreferrer">All projects on GitHub →</a>
+          </div>
+          <div class="grid">
+
+            <article class="card">
+              <span class="num" aria-hidden="true">01</span>
+              <div>
+                <span class="meta">Fintech · Full-stack · 2026</span>
+                <h3>ZPAY</h3>
+                <p>A mobile money app built end to end — a React Native (Expo) client, an Express API, and clean flows for sending, receiving, and tracking payments.</p>
+                <div class="card-links">
+                  <a href="https://github.com/gideonogbokiri-blip/zpay" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                  <a href="https://zpay-seven.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dark">
+              <span class="num" aria-hidden="true">02</span>
+              <div>
+                <span class="meta">Energy · Web app · 2026</span>
+                <h3>Z-Vend Meter Installation</h3>
+                <p>A dashboard for managing smart-meter installations at Zarox Energy — field workflows, customer records, and installation status in one place.</p>
+                <div class="card-links">
+                  <a href="https://github.com/gideonogbokiri-blip/zvend-meter-installation" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                  <a href="https://zvend-frontend.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card accent">
+              <span class="num" aria-hidden="true">03</span>
+              <div>
+                <span class="meta">Fintech · TypeScript · 2026</span>
+                <h3>GoldenPrime</h3>
+                <p>A crypto investment platform with a gold-backed coin, peer-to-peer trading, and a referral system — built in TypeScript from front to back.</p>
+                <div class="card-links">
+                  <a href="https://github.com/gideonogbokiri-blip/goldenprime" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <section id="about" class="about" aria-labelledby="about-title">
+          <div>
+            <h2 id="about-title">About</h2>
+            <p>I'm Gideon Ogbokiri, a full-stack developer based in Warri, Nigeria. I currently build energy and payment systems at Zarox Energy, where my work spans customer-facing dashboards and the APIs behind them.</p>
+            <p>Before engineering, I was a teacher. That background still shapes how I work: I listen first, break complex problems into simple parts, and communicate clearly with both technical and non-technical people. I'm now looking for a full-stack role where I can own features end to end and build products that hold up in the real world.</p>
+            <span class="status"><span class="dot" aria-hidden="true"></span> Open to full-stack roles · Remote or Warri, Nigeria</span>
+          </div>
+          <div>
+            <h2>Skills</h2>
+            <div class="chips">
+              <span class="chip">TypeScript</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">React</span>
+              <span class="chip">Next.js</span>
+              <span class="chip">React Native / Expo</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">Express</span>
+              <span class="chip">REST APIs</span>
+              <span class="chip">Git &amp; GitHub</span>
+              <span class="chip">Vercel</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" class="experience" aria-labelledby="exp-title">
+          <div class="section-head">
+            <h2 id="exp-title">Experience</h2>
+          </div>
+          <div class="timeline">
+            <div class="role">
+              <div class="when">Present</div>
+              <div>
+                <h3>Full-Stack Developer</h3>
+                <div class="org">Zarox Energy · Warri, Nigeria</div>
+                <p>Building and maintaining smart-metering and electricity-payment systems — including customer dashboards, installation workflows, and the backend services that support them.</p>
+              </div>
+            </div>
+            <div class="role">
+              <div class="when">Earlier career</div>
+              <div>
+                <h3>Teacher</h3>
+                <div class="org">Education</div>
+                <p>Taught and mentored students, developing the patience, clear communication, and structured problem-solving I now bring to software engineering.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" class="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Have a project in mind? Let's talk.</h2>
+          <p class="lede">I'm actively looking for my next full-stack role. If you're hiring, or just want to say hello, my inbox is open.</p>
+          <div class="contact-actions">
+            <a class="btn btn-light" href="mailto:gideonogbokiri@gmail.com">gideonogbokiri@gmail.com</a>
+            <a class="btn btn-line" href="https://www.linkedin.com/in/gideonogbokiri/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="btn btn-line" href="https://github.com/gideonogbokiri-blip" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        © 2026 Gideon Ogbokiri. All rights reserved.
+        <span class="sep" aria-hidden="true">·</span>
+        Built with care in Warri, Nigeria.
+      </footer>
+
+    </div>
+  </div>
+</body>
+</html>
